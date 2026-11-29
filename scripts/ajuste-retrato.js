@@ -4,7 +4,7 @@ export function garantirLargura({ camera, controls, alvos, CONFIG, H }) {
   let R = H + (CONFIG.rotulosEixos ? 1.5 + CONFIG.rotuloEixoTamanho * 2 : 0);
   for (const a of alvos) {
     const p = a.userData.ponto;
-    R = Math.max(R, Math.hypot(p.x, p.z) + CONFIG.pontoTamanho);
+    R = Math.max(R, Math.hypot(p.x, p.y, p.z) + CONFIG.pontoTamanho);
   }
 
   const aspecto = innerWidth / innerHeight;

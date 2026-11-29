@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+// import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 
 /* ============================================================
    CONFIGURAÇÃO: mexa aqui
@@ -8,8 +9,8 @@ const CONFIG = {
   arquivoCSV: 'pontos.csv',        // nome do arquivo com os pontos
 
   // Pontos
-  pontoTamanho: 0.4,               // raio da esfera (na escala dos seus dados)
-  pontoCor: 0x0f766e,              // cor normal
+  pontoTamanho: 0.35,               // raio da esfera (na escala dos seus dados)
+  pontoCor: 0x9aa5ad,              // cor normal
   pontoCorHover: 0xf59e0b,         // cor quando o mouse está em cima
   pontoCinza: 0x9aa5ad,            // cor dos pontos negativos quando um eixo está em destaque
   pontoHoverEscala: 1.5,           // quanto o ponto cresce no hover
@@ -34,7 +35,7 @@ const CONFIG = {
 
   // Eixos (cruzam o cubo pelo centro)
   eixoEspessura: 0.07,             // espessura das linhas dos eixos
-  eixoNegativoOpacidade: 1,     // metade negativa mais apagada (1 = igual à positiva)
+  eixoNegativoOpacidade: 1,        // metade negativa mais apagada (1 = igual à positiva)
   eixoHoverEscala: 2,              // espessura do eixo sob o mouse (2 = o dobro)
   eixoAreaRaio: 0.5,               // área sensível ao mouse em volta do eixo
   eixoXCor: 0xd1495b,
@@ -79,8 +80,8 @@ const CONFIG = {
   fundoImagemOpacidade: 0.08,      // transparência da imagem sobre a cor sólida (0 a 1)
   fundoAjuste: 'cover',            // 'cover' = preenche a tela e corta o excesso; '100% 100%' = estica; 'contain' = mostra inteira
   abrirEmNovaAba: false,           // false = muda a página atual
-  velocidadeGiro: 1.0,             // sensibilidade do arraste
-  inclinacaoMaxGraus: 10,          // quanto pode inclinar para cima/baixo (em torno de X e Z)
+  velocidadeGiro: 0.5,             // sensibilidade do arraste
+  inclinacaoMaxGraus: 90,          // quanto pode inclinar para cima/baixo (em torno de X e Z)
   inclinacaoInicialGraus: 5,       // inclinação da câmera ao abrir a página
   zoomMin: 12,
   zoomMax: 70,
@@ -118,14 +119,12 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 document.body.appendChild(renderer.domElement);
 
-// Gira livremente em torno do eixo Y; a inclinação (X e Z) fica limitada
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.rotateSpeed = CONFIG.velocidadeGiro;
-controls.enablePan = false;
-controls.enableDamping = true;
-controls.dampingFactor = 0.12;
-controls.minPolarAngle = THREE.MathUtils.degToRad(90 - CONFIG.inclinacaoMaxGraus);
-controls.maxPolarAngle = THREE.MathUtils.degToRad(90 + CONFIG.inclinacaoMaxGraus);
+// Gira livremente em qualquer direção (como rolar uma bola na mão)
+const controls = new TrackballControls(camera, renderer.domElement);
+controls.rotateSpeed = CONFIG.velocidadeGiro * 3;   // o Trackball é mais "lento" que o Orbit, por isso o ×3
+controls.noPan = true;
+controls.staticMoving = false;
+controls.dynamicDampingFactor = 0.12;               // menor = mais inércia ao soltar
 controls.minDistance = CONFIG.zoomMin;
 controls.maxDistance = CONFIG.zoomMax;
 
@@ -490,6 +489,7 @@ addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
+  controls.handleResize();
 });
 
 // ---------- Loop ----------
