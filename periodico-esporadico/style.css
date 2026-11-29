@@ -253,7 +253,7 @@ h1::before {
   line-height: 1.3;
 }
 
-.introducao{
+.fechamento{
   line-height: 1.5;
 }
 
@@ -293,7 +293,20 @@ a:active {
 }
 
 
+h1 a,
+h1 a:link,
+h1 a:visited,
+h1 a:hover,
+h1 a:focus,
+h1 a:active {
+  all: unset;          /* anula qualquer estilo de link, em todos os estados */
+  cursor: pointer;     /* mantém a mãozinha; apague esta linha se não quiser */
+}
 
+h1 a::before,
+h1 a::after {
+  content: none;       /* anula efeitos feitos com pseudo-elementos (sublinhado animado etc.) */
+}
 
 /* ===== Modo retrato (SEMPRE no fim do arquivo) =====
    Fica no final para vencer as regras acima; se vier antes delas, é sobrescrito. */
@@ -302,7 +315,11 @@ a:active {
     --margem-lateral: 7vw;
   }
 
+  .texto-principal {
+    margin: 0.5em 0;
+    text-indent: 1em;  
+
   h1 {
-    --borda: 1px;
+    --borda: 0.5px;
   }
 }
