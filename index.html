@@ -1,76 +1,39 @@
-<!doctype html>
-<html>
-   <head>
-     <!-- Settings -->
-     <meta charset="utf-8" />
-     <meta name="viewport" content="width=device-width, initial-scale=1" />
-     <!-- Search indexing -->
-     <meta name="author" content="André Klaic"/>
-     <meta
-         name="description"
-         content="Welcome to my webpage. Feel free to read my writings about my projects and thoughts. You are going to find content about data analysis and modeling." />
-     <!-- CSS  -->
-     <link href="styles/style.css" rel="stylesheet" />
-     <!-- Fonts -->
-     <link rel="preconnect" href="https://fonts.googleapis.com">
-     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-     <link href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&display=swap" rel="stylesheet">
-     <!-- Browser -->
-     <link rel="icon" href="images/favicon2.svg" type="image/x-icon" />
-     <title>André Klaic</title>
-   </head>
+<!DOCTYPE html>
+<html lang="pt-BR">
 
-   <body>
-     <!-- Título -->
-     <h1 class="page-title">
-         <img class="title-icon"
-         src="images/favicon2.svg"
-         alt="A 4x4 grid icon with a heavy black outline on a white background.
-              The squares are colored in varying shades, suggesting a heatmap visualization.
-              The upper-left corner contains deep blue squares, which transition to medium blue and then lighter blue.
-              The right side and bottom-right section are filled with vibrant green squares, 
-              creating a gradient from left to right and top to bottom."
-         title="Heatmap icon" />
-         André Klaic
-     </h1>
-    <!--Navigation bar -->
-     <nav>
-       <ul class="main-nav">
-         <!-- Links -->
-         <li><a href="./index.html" class="active">Home</a></li>
-         <li><a href="pages/interview.html">Rarely Asked Questions</a></li>
-         <li><a href="pages/all-writings.html">Writings</a></li>
-         <li><a href="pages/ftowbim.html">FTOWBIM</a></li>
-       </ul>
-     </nav>
 
-     <nav>
-       <ul class="tiny-nav">
-         <!-- Links -->
-         <li><a href="./index.html" class="active">Home</a></li>
-         <li><a href="pages/interview.html">RAQ</a></li>
-         <li><a href="pages/all-writings.html">Writings</a></li>
-         <li><a href="pages/ftowbim.html">FTOWBIM</a></li>
-       </ul>
-     </nav>
-
-    <!-- Short introduction -->
+  <head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     
-    <article class="home">    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="icon" href="images/favicon2.svg" type="image/svg+xml" />
+    <title>André Klaic</title>
+    <link rel="stylesheet" href="styles/style.css">
+  </head>
 
-       <div class="text-block">
-	       <p class="home">The greatest paradox of my life is that I enjoy being a generalist,
-	       yet I recognize greater potential for achievements in specialists.</p>
-	       <p class="home">The common thread running through almost all my experiences is <span class="highlight">data analysis</span>, which has led me to various areas 
-	       of interest.</p>
-	       <p class="home"><b>Get in touch: </b><a href="mailto:andreklaic@gmail.com">andreklaic@gmail.com</a></p>
-	   </div>
+  <body>
+    <div id="fundo"></div>
+    <h1>André Klaic</h1>
+    <div id="tooltip"></div>
+    <div id="hint">Arraste para girar. Role para dar zoom. Clique num ponto para abrir o link.</div>
+    <button id="tema" type="button">Modo escuro</button>
+    <div id="erro"></div>
 
-       <img src="images/lelio-corner.jpg" 
-        alt="A photo of a street corner at dusk, showing a low-rise building, large silhouetted trees, streetlights casting a warm glow, and overhead power lines against a twilight sky."
-        title="Corner of the Lélio Piza school, in Tupã, São Paulo, Brazil."
-        class="home-img"/>
-     </article>    
-   </body>
+    <script type="importmap">
+        {
+		  "imports": {
+		    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+		    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+		  }
+		}
+    </script>
+
+    <script type="module" src="scripts/main.js"></script>
+    
+  </body>
 
 </html>
