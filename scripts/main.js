@@ -44,7 +44,7 @@ const CONFIG = {
   rotulosEixos: true,              // mostra os textos nas pontas dos eixos
   rotulosPontas: {                 // texto de cada uma das seis pontas
     x: { positivo: 'Criativo', negativo: 'Descritivo' },
-    y: { positivo: 'Esotérico', negativo: 'Científico' },
+    y: { positivo: 'Espiritualista', negativo: 'Científico' },
     z: { positivo: 'Autoral', negativo: 'Reprodução' },
   },
   rotuloEixoTamanho: 1.4,
