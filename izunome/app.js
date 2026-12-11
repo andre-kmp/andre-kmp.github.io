@@ -5,6 +5,7 @@ const CFG = {
   fotos:     'fotos/',
   centro:    [-21.9345, -50.5135],
   cidade:    'Tupã',
+  novosAPartirDe: 2025,             // ← DATA DE CORTE: quem entrou neste ano ou depois conta como membro novo
   emailNominatim: ''                // opcional: seu e-mail, identifica o uso no OpenStreetMap
 };
 
@@ -13,7 +14,9 @@ const aviso = t => $('aviso').textContent = t;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const semAcento = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 
-let membros = [], cabecalho = [], alterado = false;
+let membros = [], cabecalho = [], alterado = false, soNovos = false;
+const anoDesde = m => +(String(m.desde).match(/\d{4}/) || [0])[0];
+const ehNovo = m => !m._vol && anoDesde(m) >= CFG.novosAPartirDe;
 
 // ===== Mapa =====
 const map = L.map('map').setView(CFG.centro, 14);
@@ -136,7 +139,7 @@ function desenhar() {
   camadaMembros.clearLayers();
   const ordem = [...membros].sort((a, b) => a._vol - b._vol); // missionários por cima
   for (const m of ordem) {
-    if (isNaN(m._ll[0])) continue;
+    if (isNaN(m._ll[0]) || (soNovos && !m._vol && !ehNovo(m))) continue;
     L.circleMarker(m._ll, {
       radius: m._vol ? 11 : 7, color: m._vol ? '#1b1b1b' : '#fff', weight: m._vol ? 3 : 1.5,
       fillColor: corDe(m), fillOpacity: 0.92
@@ -169,6 +172,16 @@ $('btnBaixar').onclick = () => {
   a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type: 'text/csv;charset=utf-8'}));
   a.download = 'membros.csv';
   a.click();
+};
+
+// ===== Filtro de membros novos =====
+const rotuloNovos = () => soNovos ? 'Mostrar todos' : `Só novos (desde ${CFG.novosAPartirDe})`;
+$('btnNovos').textContent = rotuloNovos();
+$('btnNovos').onclick = () => {
+  soNovos = !soNovos;
+  $('btnNovos').classList.toggle('pri', soNovos);
+  $('btnNovos').textContent = rotuloNovos();
+  map.closePopup(); desenhar();
 };
 
 // ===== Geocodificação (OpenStreetMap / Nominatim) =====
@@ -233,7 +246,8 @@ $('btnGeo').onclick = geocodificar;
   }
   const semCoord = membros.filter(precisaGeo).length;
   $('btnGeo').hidden = !semCoord;
-  aviso(`${membros.length} membros, ${missionarios().length} missionários.` +
+  const novos = membros.filter(ehNovo).length;
+  aviso(`${membros.length} membros, ${novos} novos (desde ${CFG.novosAPartirDe}), ${missionarios().length} missionários.` +
     (semCoord ? ` ${semCoord} sem coordenadas ou com endereço alterado — use "Geocodificar endereços".` : '') +
     (n ? ` ${n} atribuição(ões) calculada(s) agora — baixe a planilha para salvar.` : '') +
     (temShape ? '' : ` Shapefile não encontrado em ${CFG.shapefile}.`));
