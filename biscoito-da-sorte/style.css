@@ -37,13 +37,13 @@ html.biscoito body {
 }
 
 html.biscoito article.content {
-  width: min(90vw, 50rem);  /* frases longas quebram linha em vez de esticar */
+  width: min(70vw, 40rem);  /* frases longas quebram linha em vez de esticar */
   text-align: center;
   position: relative;
 }
 
 h2.titulo-biscoito {
-	font-size: 3em;
+	font-size: 2em;
 	text-align: center;
 	margin-bottom: 0;
     font-family: "Caveat Brush", cursive;
@@ -53,7 +53,7 @@ h2.titulo-biscoito {
 }
 
 img.img_ftowbim {
-	width: 250px;
+	width: 150px;
 	height: auto;
 	display: block;
 	margin-left: auto;
@@ -70,7 +70,7 @@ p.random_message {
     margin: 0;
 	text-align: center;
 	letter-spacing: 2.5px;
-	font-size: 2.5em;
+	font-size: 1.5em;
 	font-family: "Julius Sans One", sans-serif;
 	font-weight: 400;
 	font-style: normal;
