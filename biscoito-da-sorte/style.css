@@ -1,12 +1,25 @@
 /* FTOWBIM */
 
 html.biscoito {
-  background: linear-gradient(
-    145deg,
-    rgba(169, 140, 76, 0.95),
-    rgba(108, 149, 214, 0.95),
-    rgba(124, 43, 117, 0.95)
-  );
+  --s: 100px; /* controla o tamanho */
+  --op1: 7%;
+  --op2: 90%;
+  --c1: color-mix(in srgb, #336666 var(--op1), transparent);
+  --c2: color-mix(in srgb, #ffffff var(--op2), transparent);
+  --_g: #0000 90deg, var(--c1) 0;
+
+  background:
+    conic-gradient(from 45deg at 2px 2px, var(--_g)),
+    conic-gradient(from 90deg at 1px 1px, var(--_g)),
+    linear-gradient(145deg,
+      rgba(169, 140, 76, 0.95),
+      rgba(108, 149, 214, 0.95),
+      rgba(124, 43, 117, 0.95)),
+    var(--c2);
+  background-size:
+    var(--s) var(--s),                          /* grade grossa (2px) */
+    calc(var(--s) / 5) calc(var(--s) / 5),      /* grade fina (1px) */
+    100% 100%;                                  /* degradê cobrindo a página toda */
 }
 
 html.biscoito body {
