@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+
+  <head>
+  
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IMMB Tupã - Zoneamento</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+  </head>
+  
+  <body>
+  
+    <header>
+      <img src="logo.png" alt="" class="logo">
+      <h1>IMMB Tupã - Zoneamento</h1>
+      <span id="aviso">Carregando…</span>
+      <button id="btnNovos">Só novos</button>
+      <button id="btnGeo" hidden>Geocodificar endereços</button>
+      <button id="btnRecalc">Recalcular</button>
+      <button id="btnBaixar" class="pri" disabled>Baixar dados atualizados</button>
+    </header>
+    <div id="map"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/shpjs@4.0.4/dist/shp.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+    
+  </body>
+  
+</html>

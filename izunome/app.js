@@ -1,8 +1,8 @@
 // ===== Configuração: ajuste os caminhos se mudar a estrutura de pastas =====
 const CFG = {
-  shapefile: 'dados/tupa.zip',      // zip com .shp, .dbf, .shx e .prj
-  planilha:  'dados/membros.csv',   // aceita .csv ou .xlsx
-  fotos:     'fotos/',
+  shapefile: 'data/tupa.zip',      // zip com .shp, .dbf, .shx e .prj
+  planilha:  'data/membros.csv',   // aceita .csv ou .xlsx
+  fotos:     'pictures/',
   centro:    [-21.9345, -50.5135],
   cidade:    'Tupã',
   novosAPartirDe: 2025,             // ← DATA DE CORTE: quem entrou neste ano ou depois conta como membro novo
