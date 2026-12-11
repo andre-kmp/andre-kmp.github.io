@@ -1,0 +1,77 @@
+/* FTOWBIM */
+
+html.biscoito {
+  background: linear-gradient(
+    145deg,
+    rgba(169, 140, 76, 0.95),
+    rgba(108, 149, 214, 0.95),
+    rgba(124, 43, 117, 0.95)
+  );
+}
+
+html.biscoito body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;  /* horizontal */
+  align-items: center;      /* vertical */
+  /*
+  background-image: url("images/bg3.webp");
+  background-size: contain;
+  background-position: top center;
+  background-repeat: no-repeat;
+  */
+}
+
+html.biscoito article.content {
+  width: min(90vw, 50rem);  /* frases longas quebram linha em vez de esticar */
+  text-align: center;
+  position: relative;
+}
+
+h2.titulo-biscoito {
+	font-size: 3em;
+	text-align: center;
+	margin-bottom: 0;
+    font-family: "Caveat Brush", cursive;
+    font-weight: 400;
+    font-style: normal;
+	
+}
+
+img.img_ftowbim {
+	width: 250px;
+	height: auto;
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 2em;
+	margin-bottom: 2em;
+}
+
+p.random_message {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+	text-align: center;
+	letter-spacing: 2.5px;
+	font-size: 2.5em;
+	font-family: "Julius Sans One", sans-serif;
+	font-weight: 400;
+	font-style: normal;
+}
+
+#spinning {
+	opacity: 0;
+	transition: opacity 4s ease, transform 0.8s ease;
+}
+
+#spinning.fade_in {
+	opacity: 1;
+}
+
+#spinning.spin_active{
+	transform: rotate(720deg);
+}
