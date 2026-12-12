@@ -2,7 +2,7 @@
 const CFG = {
   shapefile: 'data/tupa.zip',      // zip com .shp, .dbf, .shx e .prj
   planilha:  'data/membros.csv',   // aceita .csv ou .xlsx
-  fotos:     'pictures/',
+  fotos:     'images/pictures/',
   centro:    [-21.9345, -50.5135],
   cidade:    'Tupã',
   novosAPartirDe: 2025,             // ← DATA DE CORTE: quem entrou neste ano ou depois conta como membro novo
