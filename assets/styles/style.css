@@ -60,7 +60,9 @@ h1 {
     font-weight: 700;
     font-style: normal;
     font-size: clamp(2rem, 4vw + 1.5rem, 4.38rem);
-    color: var(--nome); pointer-events: none; /* não atrapalha o mouse no 3D */
+    color: var(--nome);
+    pointer-events: none; /* não atrapalha o mouse no 3D */
+    
 }
 
 #tema {
@@ -94,3 +96,29 @@ h1 {
   line-height: 1.5;
 }
 
+/* Responsividade */
+
+@media (max-aspect-ratio: 6/5) {
+  :root {
+    --cab-topo: 14px;     /* distância do topo da tela */
+    --cab-altura: 40px;   /* faixa do cabeçalho onde os dois se centralizam */
+  }
+
+  h1 {
+    top: var(--cab-topo);
+    height: var(--cab-altura);
+    display: flex;
+    align-items: center;
+    line-height: 1;
+  }
+
+  #tema {
+    --h: 34px;                                  /* altura do botão */
+    top: calc(var(--cab-topo) + (var(--cab-altura) - var(--h)) / 2);
+    height: var(--h);
+    box-sizing: border-box;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+  }
+}
