@@ -88,3 +88,13 @@ p.random_message {
 #spinning.spin_active{
 	transform: rotate(720deg);
 }
+
+/* Responsividade */
+
+@media (max-aspect-ratio: 6/5) {
+  html.biscoito body {
+    align-items: flex-start;
+    padding-top: 12vh;   /* distância do topo; ajuste ao gosto */
+    box-sizing: border-box;
+  }
+}
